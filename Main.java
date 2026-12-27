@@ -1,18 +1,21 @@
-import java.util.Optional;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
-  static Optional<Integer> safeParse(String s) {
-    try {
-      return Optional.of(Integer.parseInt(s));
-    } catch (NumberFormatException e) {
-      return Optional.empty();
-    }
-  }
 
   public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
-    String line = sc.nextLine();
-    System.out.println(safeParse(line).map(n -> n * 2).orElse(-1));
+    int n = Integer.parseInt(sc.nextLine());
+    List<String> words = new ArrayList<>();
+
+    for (int i = 0; i < n; i++) {
+      String line = sc.nextLine();
+      words.add(line);
+    }
+
+    words.sort(Comparator.comparingInt(String::length));
+    words.forEach(System.out::println);
   }
 }
