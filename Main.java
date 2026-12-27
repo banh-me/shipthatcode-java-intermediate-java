@@ -1,21 +1,18 @@
+import java.util.Optional;
 import java.util.Scanner;
 
 public class Main {
-  static int divide(int a, int b) {
-    if (b == 0) {
-      throw new ArithmeticException("divide by zero");
+  static Optional<Integer> safeParse(String s) {
+    try {
+      return Optional.of(Integer.parseInt(s));
+    } catch (NumberFormatException e) {
+      return Optional.empty();
     }
-    return a / b;
   }
 
   public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
-    int a = sc.nextInt();
-    int b = sc.nextInt();
-    try {
-      System.out.println("result: " + divide(a, b));
-    } catch (ArithmeticException e) {
-      System.out.println("error: " + e.getMessage());
-    }
+    String line = sc.nextLine();
+    System.out.println(safeParse(line).map(n -> n * 2).orElse(-1));
   }
 }
