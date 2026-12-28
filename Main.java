@@ -1,19 +1,27 @@
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class Main {
 
-  public static void main(String[] args) throws IOException {
-    BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-    LocalDate a = LocalDate.parse(br.readLine(), formatter);
-    LocalDate b = LocalDate.parse(br.readLine(), formatter);
+  public static void main(String[] args) throws InterruptedException {
+    AtomicInteger counter = new AtomicInteger(0);
 
-    long between = ChronoUnit.DAYS.between(a, b);
-    System.out.println(between);
+    Runnable inc =
+        () -> {
+          for (int i = 0; i < 250; i++) {
+            counter.incrementAndGet();
+          }
+        };
+
+    Thread[] threads = new Thread[4];
+    for (int i = 0; i < 4; i++) {
+      threads[i] = new Thread(inc);
+      threads[i].start();
+    }
+
+    for (Thread thread : threads) {
+      thread.join();
+    }
+
+    System.out.println(counter);
   }
 }
